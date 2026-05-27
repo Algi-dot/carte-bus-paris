@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bus Paris Temps Réel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f4;height:100vh;display:flex;flex-direction:column}
+#topbar{background:#fff;border-bottom:1px solid #e5e5e0;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;z-index:1000}
+h1{font-size:15px;font-weight:600;white-space:nowrap}
+#api-key-input{flex:1;min-width:200px;padding:7px 10px;font-size:13px;border:2px solid #e8490f;border-radius:7px;background:#fff;outline:none;font-family:monospace}
+#btn-start{padding:7px 16px;font-size:13px;font-weight:600;background:#e8490f;color:#fff;border:none;border-radius:7px;cursor:pointer}
+#btn-start:hover{background:#c73e0c}
+#status-bar{display:flex;align-items:center;gap:8px;margin-left:auto}
+#sdot{width:9px;height:9px;border-radius:50%;background:#ccc;flex-shrink:0}
+#sdot.live{background:#22c55e;animation:pulse 2s infinite}
+#sdot.error{background:#ef4444}
+#sdot.loading{background:#f59e0b;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+#stxt{font-size:12px;color:#555}
+#bcnt{font-size:12px;color:#666}
+#map{flex:1;min-height:200px;z-index:1}
+#debug{background:#1a1a1a;color:#ccc;font-family:monospace;font-size:11px;padding:6px 12px;height:90px;overflow-y:auto;flex-shrink:0}
+#debug p{margin:1px 0;line-height:1.5}
+.ok{color:#86efac}.err{color:#f87171}.inf{color:#93c5fd}
+#legend{position:absolute;bottom:105px;left:10px;z-index:999;background:#fff;border:1px solid #e5e5e0;border-radius:10px;padding:8px 12px;font-size:12px}
+.li{display:flex;align-items:center;gap:6px;margin:2px 0;color:#555}
